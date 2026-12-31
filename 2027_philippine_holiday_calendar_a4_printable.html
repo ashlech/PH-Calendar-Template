@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 Philippine Holiday Calendar — A4 Printable</title>
+  <title>2027 Philippine Holiday Calendar (A4)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg-page: #faf9f6;
+      --bg-page: #fdfcfa;
       --surface: #ffffff;
-      --ink: #2c2f33;
+      --ink: #2d2f33;
       --ink-muted: #6b7280;
-      --border: #e2e0da;
-      --border-strong: #c8c5bc;
-      --sage: #5c7c6f;
-      --sage-soft: #eaf1ee;
-      --coral: #c45c4b;
-      --coral-soft: #faece9;
-      --slate: #526378;
-      --slate-soft: #edf1f6;
+      --border: #e3e0d8;
+      --border-strong: #c8c4ba;
+      --sage: #5c746e;
+      --sage-soft: #eaf1ef;
+      --reg: #b85143;
+      --reg-soft: #faecea;
+      --sw: #4d6075;
+      --sw-soft: #edf1f6;
     }
 
     * {
@@ -31,7 +31,7 @@
     body {
       margin: 0;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #e9e7e2;
+      background-color: #e9e6e0;
       color: var(--ink);
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
@@ -42,11 +42,11 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
     }
 
     .pages-wrapper {
@@ -57,16 +57,16 @@
       padding: 28px 16px 60px;
     }
 
-    /* Exact A4 Portrait Page */
+    /* Exact A4 Portrait Sheet (210mm x 297mm) */
     .a4-page {
       width: 210mm;
       height: 297mm;
       background: var(--bg-page);
-      padding: 10mm;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      padding: 9mm 10mm;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.11);
       display: grid;
       grid-template-rows: 1fr 1fr 1fr;
-      gap: 6mm;
+      gap: 5.5mm;
       position: relative;
       overflow: hidden;
       border-radius: 4px;
@@ -75,16 +75,16 @@
     /* Subtle page indicator badge (screen only) */
     .page-tag {
       position: absolute;
-      top: 3mm;
+      top: 2.5mm;
       right: 10mm;
-      font-size: 7.5pt;
+      font-size: 7pt;
       color: var(--ink-muted);
       letter-spacing: 0.06em;
       text-transform: uppercase;
       font-weight: 500;
     }
 
-    /* SECTION 1: Top full-width photo frame */
+    /* SECTION 1: Top full-width customizable photo frame */
     .photo-frame {
       position: relative;
       width: 100%;
@@ -144,13 +144,13 @@
       opacity: 1;
     }
 
-    /* Ultra-faint L-shaped corner paste guides (hidden unless .show-guides is active) */
+    /* Faint L-shaped corner alignment ticks for gluing physical prints */
     .paste-corner {
       display: none;
       position: absolute;
       width: 8mm;
       height: 8mm;
-      border-color: #d4d1c9;
+      border-color: #d2cfc7;
       border-style: solid;
       pointer-events: none;
     }
@@ -168,7 +168,7 @@
     .middle-section {
       display: grid;
       grid-template-columns: 2fr 1fr;
-      gap: 5mm;
+      gap: 4.5mm;
       height: 100%;
       min-height: 0;
     }
@@ -177,17 +177,17 @@
     .bottom-section {
       display: grid;
       grid-template-columns: 1fr 2fr;
-      gap: 5mm;
+      gap: 4.5mm;
       height: 100%;
       min-height: 0;
     }
 
-    /* Card container for calendar, holidays, notes */
+    /* Card containers */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 4.5mm;
+      padding: 4mm;
       display: flex;
       flex-direction: column;
       height: 100%;
@@ -195,18 +195,23 @@
       overflow: hidden;
     }
 
-    /* Calendar Header */
+    .card.holidays-card {
+      padding: 3.2mm 3.5mm;
+      overflow: visible;
+    }
+
+    /* Month header */
     .month-header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 3mm;
-      padding-bottom: 2mm;
+      margin-bottom: 2.5mm;
+      padding-bottom: 1.8mm;
       border-bottom: 1.5px solid var(--ink);
     }
 
     .month-title {
-      font-size: 16pt;
+      font-size: 15.5pt;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--ink);
@@ -214,7 +219,7 @@
     }
 
     .month-year {
-      font-size: 10pt;
+      font-size: 9.5pt;
       font-weight: 500;
       color: var(--sage);
       letter-spacing: 0.08em;
@@ -231,26 +236,26 @@
     }
 
     .day-name {
-      font-size: 7.5pt;
+      font-size: 7.2pt;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--ink-muted);
       text-align: center;
-      padding: 1.6mm 0;
-      background: #f8f7f4;
+      padding: 1.4mm 0;
+      background: #f8f7f3;
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
     .day-name.sun {
-      color: var(--coral);
+      color: var(--reg);
     }
 
     .day-cell {
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 1.2mm 1.5mm;
+      padding: 1.1mm 1.3mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -259,63 +264,63 @@
     }
 
     .day-cell.empty {
-      background: #fcfbf9;
+      background: #fcfbf8;
     }
 
     .day-num {
-      font-size: 8.8pt;
+      font-size: 8.6pt;
       font-weight: 500;
       color: var(--ink);
       line-height: 1;
     }
 
     .day-cell.sun .day-num {
-      color: var(--coral);
+      color: var(--reg);
     }
 
-    .day-cell.holiday-regular {
-      background: var(--coral-soft);
+    .day-cell.holiday-reg {
+      background: var(--reg-soft);
     }
 
-    .day-cell.holiday-regular .day-num {
-      color: var(--coral);
+    .day-cell.holiday-reg .day-num {
+      color: var(--reg);
       font-weight: 700;
     }
 
-    .day-cell.holiday-special-non-working {
+    .day-cell.holiday-snw {
       background: var(--sage-soft);
     }
 
-    .day-cell.holiday-special-non-working .day-num {
+    .day-cell.holiday-snw .day-num {
       color: var(--sage);
       font-weight: 700;
     }
 
-    .day-cell.holiday-special-working {
-      background: var(--slate-soft);
+    .day-cell.holiday-sw {
+      background: var(--sw-soft);
     }
 
-    .day-cell.holiday-special-working .day-num {
-      color: var(--slate);
+    .day-cell.holiday-sw .day-num {
+      color: var(--sw);
       font-weight: 700;
     }
 
     .holiday-dot-row {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 2.5px;
       margin-top: auto;
     }
 
     .holiday-dot {
-      width: 5px;
-      height: 5px;
+      width: 4.5px;
+      height: 4.5px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
     .holiday-short {
-      font-size: 5.5pt;
+      font-size: 5.2pt;
       line-height: 1.05;
       font-weight: 600;
       white-space: nowrap;
@@ -323,24 +328,24 @@
       text-overflow: ellipsis;
     }
 
-    .dot-regular { background: var(--coral); }
-    .text-regular { color: var(--coral); }
+    .dot-reg { background: var(--reg); }
+    .text-reg { color: var(--reg); }
 
-    .dot-special-non-working { background: var(--sage); }
-    .text-special-non-working { color: var(--sage); }
+    .dot-snw { background: var(--sage); }
+    .text-snw { color: var(--sage); }
 
-    .dot-special-working { background: var(--slate); }
-    .text-special-working { color: var(--slate); }
+    .dot-sw { background: var(--sw); }
+    .text-sw { color: var(--sw); }
 
-    /* Panel headers (Holidays & Notes) */
+    /* Panel headers */
     .panel-header {
-      font-size: 9pt;
+      font-size: 8.5pt;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--ink);
-      padding-bottom: 2mm;
-      margin-bottom: 2.5mm;
+      padding-bottom: 1.4mm;
+      margin-bottom: 1.5mm;
       border-bottom: 1.5px solid var(--sage);
       display: flex;
       align-items: center;
@@ -348,122 +353,125 @@
     }
 
     .panel-sub {
-      font-size: 6.5pt;
-      font-weight: 500;
+      font-size: 6.2pt;
+      font-weight: 600;
       color: var(--ink-muted);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
     }
 
-    /* Holidays list */
+    /* Compact legend placed at the TOP of the Holidays panel */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 1.8mm;
+      padding-bottom: 1.4mm;
+      border-bottom: 1px solid var(--border);
+      font-size: 5.4pt;
+      color: var(--ink-muted);
+      line-height: 1.1;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+    }
+
+    /* Holidays list: ZERO scroll pane, ALL items visible including 8 items on Page 6 */
     .holiday-list {
       display: flex;
       flex-direction: column;
-      gap: 2.2mm;
-      overflow-y: auto;
+      gap: 1.15mm;
+      overflow: visible;
       flex: 1;
     }
 
     .holiday-item {
-      padding: 1.8mm 2mm;
-      border-radius: 6px;
-      border-left: 3px solid transparent;
+      padding: 1.05mm 1.7mm;
+      border-radius: 4px;
+      border-left: 2.5px solid transparent;
       background: #f9f8f5;
-      font-size: 7.4pt;
-      line-height: 1.25;
+      font-size: 6.35pt;
+      line-height: 1.16;
     }
 
-    .holiday-item.regular {
-      border-left-color: var(--coral);
-      background: var(--coral-soft);
+    .holiday-item.reg {
+      border-left-color: var(--reg);
+      background: var(--reg-soft);
     }
 
-    .holiday-item.special-non-working {
+    .holiday-item.snw {
       border-left-color: var(--sage);
       background: var(--sage-soft);
     }
 
-    .holiday-item.special-working {
-      border-left-color: var(--slate);
-      background: var(--slate-soft);
+    .holiday-item.sw {
+      border-left-color: var(--sw);
+      background: var(--sw-soft);
     }
 
-    .holiday-item-top {
+    .holiday-item-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 1px;
+      gap: 3px;
+      margin-bottom: 0.5px;
     }
 
-    .holiday-badge {
-      font-size: 5.5pt;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 1px 4px;
-      border-radius: 999px;
+    .holiday-date {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 6.3pt;
       white-space: nowrap;
     }
 
-    .badge-regular {
-      background: var(--coral);
-      color: #fff;
+    .holiday-name {
+      color: #3a3d42;
+      font-weight: 500;
+      font-size: 6.05pt;
     }
 
-    .badge-special-non-working {
-      background: var(--sage);
-      color: #fff;
+    .holiday-badge {
+      font-size: 4.9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.6px 3.5px;
+      border-radius: 999px;
+      white-space: nowrap;
+      line-height: 1.25;
     }
 
-    .badge-special-working {
-      background: var(--slate);
-      color: #fff;
-    }
+    .badge-reg { background: var(--reg); color: #fff; }
+    .badge-snw { background: var(--sage); color: #fff; }
+    .badge-sw { background: var(--sw); color: #fff; }
 
     .holiday-note {
       margin-top: auto;
-      padding-top: 2mm;
-      font-size: 6.3pt;
+      padding-top: 1.6mm;
+      font-size: 5.9pt;
       color: var(--ink-muted);
       border-top: 1px dashed var(--border);
-      line-height: 1.3;
-    }
-
-    .legend-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2mm;
-      padding-top: 1.5mm;
-      border-top: 1px solid var(--border);
-      font-size: 6pt;
-      color: var(--ink-muted);
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 3px;
+      line-height: 1.25;
     }
 
     /* Notes section with ruled lines */
     .notes-area {
       flex: 1;
       outline: none;
-      font-size: 8.5pt;
-      line-height: 7.5mm;
+      font-size: 8.2pt;
+      line-height: 7.4mm;
       color: var(--ink);
       padding: 0 1mm;
       background-image: repeating-linear-gradient(
         to bottom,
         transparent 0,
-        transparent calc(7.5mm - 1px),
-        var(--border) calc(7.5mm - 1px),
-        var(--border) 7.5mm
+        transparent calc(7.4mm - 1px),
+        var(--border) calc(7.4mm - 1px),
+        var(--border) 7.4mm
       );
-      background-position: 0 0;
       overflow: hidden;
       word-break: break-word;
     }
@@ -474,7 +482,7 @@
       font-style: italic;
     }
 
-    /* Mobile responsive scaling */
+    /* Mobile responsive view */
     @media screen and (max-width: 820px) {
       .a4-page {
         width: 100%;
@@ -488,11 +496,11 @@
         grid-template-columns: 1fr;
       }
       .photo-frame {
-        min-height: 180px;
+        min-height: 170px;
       }
     }
 
-    /* Print rules for exact 6-page A4 PDF */
+    /* Exact A4 Print Rules */
     @page {
       size: A4 portrait;
       margin: 0;
@@ -531,7 +539,7 @@
         break-after: auto;
       }
 
-      /* Pure white Section 1 when no photo is uploaded */
+      /* Empty Section 1 prints PURE WHITE while keeping its exact 1/3 height */
       .photo-frame {
         background: #ffffff !important;
         border: none !important;
@@ -542,6 +550,11 @@
         display: none !important;
       }
 
+      .card.holidays-card,
+      .holiday-list {
+        overflow: visible !important;
+      }
+
       .notes-area:empty::before {
         content: "";
       }
@@ -549,19 +562,19 @@
   </style>
 </head>
 <body>
-  <!-- Floating Toolbar (hidden when printing) -->
+  <!-- Floating Toolbar (hidden on print) -->
   <header class="toolbar">
     <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div>
         <h1 class="text-base font-bold text-stone-800 tracking-tight">
-          2027 Philippine Holiday Calendar
-          <span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full ml-1">A4 Portrait • 6 Pages</span>
+          2027 Philippine Holiday Calendar (A4)
         </h1>
         <p class="text-xs text-stone-500 mt-0.5">
-          Empty photo boxes print as <strong>pure white</strong> (ready for gluing prints). Print with <strong>Margins: None</strong>, <strong>Paper: A4</strong>, <strong>Background graphics: On</strong>.
+          Empty photo boxes print <strong>pure white</strong>. Use <strong>Paper: A4</strong>, <strong>Margins: None</strong>, <strong>Background graphics: On</strong>.
+          <span class="text-stone-400">If embedded preview blocks printing, open this HTML standalone and press Ctrl+P / Cmd+P.</span>
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
         <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-stone-100 hover:bg-stone-200/80 text-stone-700 text-xs font-medium border border-stone-200 cursor-pointer select-none transition">
           <input id="toggle-guides" type="checkbox" class="rounded border-stone-300 text-stone-800 focus:ring-stone-500 cursor-pointer" />
           Subtle corner paste guides on print
@@ -569,14 +582,14 @@
         <button
           id="clear-all-photos"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-stone-50 text-stone-700 text-xs font-medium border border-stone-300 shadow-sm transition cursor-pointer"
+          class="inline-flex items-center px-3 py-2 rounded-lg bg-white hover:bg-stone-50 text-stone-700 text-xs font-medium border border-stone-300 shadow-sm transition cursor-pointer"
         >
           Clear All Photos
         </button>
         <button
           type="button"
-          onclick="window.print()"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-stone-800 hover:bg-stone-700 text-white text-sm font-medium shadow-sm transition cursor-pointer"
+          onclick="triggerPrint()"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-stone-800 hover:bg-stone-700 text-white text-xs font-medium shadow-sm transition cursor-pointer"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
@@ -585,9 +598,12 @@
         </button>
       </div>
     </div>
+    <div id="print-fallback" class="hidden max-w-5xl mx-auto mt-2 px-3 py-1.5 rounded-md bg-amber-50 border border-amber-200 text-[11px] text-amber-800">
+      Tip: Some embedded previews block <code>window.print()</code>. Open this file directly in a browser tab and use <strong>Ctrl+P</strong> (Windows) or <strong>Cmd+P</strong> (Mac) with Paper: A4, Margins: None, Background graphics: On.
+    </div>
   </header>
 
-  <!-- Calendar Pages Container -->
+  <!-- 6 A4 Pages Container -->
   <main id="calendar-root" class="pages-wrapper"></main>
 
   <script>
@@ -600,41 +616,46 @@
     const YEAR = 2027;
 
     // Proclamation No. 1427 (2027 Philippine Holidays)
-    // Month is 0-indexed (0 = Jan, 11 = Dec)
+    // month is 0-indexed (0 = Jan, 11 = Dec)
     const HOLIDAYS_2027 = [
-      { month: 0, day: 1, name: "New Year's Day", type: 'regular', short: "New Year" },
-      { month: 1, day: 6, name: 'Chinese New Year', type: 'special-non-working', short: 'CNY' },
-      { month: 1, day: 25, name: '41st EDSA People Power Revolution Anniversary', type: 'special-working', short: 'EDSA' },
+      // Page 1: Jan & Feb
+      { month: 0, day: 1, name: "New Year's Day", type: 'reg', short: 'New Year' },
+      { month: 1, day: 6, name: 'Chinese New Year', type: 'snw', short: 'CNY' },
+      { month: 1, day: 25, name: '41st EDSA People Power Rev. Anniv.', type: 'sw', short: 'EDSA' },
 
-      { month: 2, day: 25, name: 'Maundy Thursday', type: 'regular', short: 'Maundy Thu' },
-      { month: 2, day: 26, name: 'Good Friday', type: 'regular', short: 'Good Fri' },
-      { month: 2, day: 27, name: 'Black Saturday', type: 'special-non-working', short: 'Black Sat' },
-      { month: 3, day: 9, name: 'Araw ng Kagitingan', type: 'regular', short: 'Kagitingan' },
+      // Page 2: Mar & Apr
+      { month: 2, day: 25, name: 'Maundy Thursday', type: 'reg', short: 'Maundy Thu' },
+      { month: 2, day: 26, name: 'Good Friday', type: 'reg', short: 'Good Fri' },
+      { month: 2, day: 27, name: 'Black Saturday', type: 'snw', short: 'Black Sat' },
+      { month: 3, day: 9, name: 'Araw ng Kagitingan', type: 'reg', short: 'Kagitingan' },
 
-      { month: 4, day: 1, name: 'Labor Day', type: 'regular', short: 'Labor Day' },
-      { month: 5, day: 12, name: 'Independence Day', type: 'regular', short: 'Indep. Day' },
+      // Page 3: May & Jun
+      { month: 4, day: 1, name: 'Labor Day', type: 'reg', short: 'Labor Day' },
+      { month: 5, day: 12, name: 'Independence Day', type: 'reg', short: 'Indep. Day' },
 
-      { month: 7, day: 21, name: 'Ninoy Aquino Day', type: 'special-non-working', short: 'Ninoy Aquino' },
-      { month: 7, day: 30, name: 'National Heroes Day', type: 'regular', short: 'Heroes Day' },
+      // Page 4: Jul & Aug
+      { month: 7, day: 21, name: 'Ninoy Aquino Day', type: 'snw', short: 'Ninoy Aquino' },
+      { month: 7, day: 30, name: 'National Heroes Day', type: 'reg', short: 'Heroes Day' },
 
-      { month: 10, day: 1, name: "All Saints' Day", type: 'special-non-working', short: "All Saints'" },
-      { month: 10, day: 2, name: "All Souls' Day", type: 'special-non-working', short: "All Souls'" },
-      { month: 10, day: 30, name: 'Bonifacio Day', type: 'regular', short: 'Bonifacio' },
-      { month: 11, day: 8, name: 'Feast of the Immaculate Conception of Mary', type: 'special-non-working', short: 'Immac. Conc.' },
-      { month: 11, day: 24, name: 'Christmas Eve', type: 'special-non-working', short: 'Xmas Eve' },
-      { month: 11, day: 25, name: 'Christmas Day', type: 'regular', short: 'Christmas' },
-      { month: 11, day: 30, name: 'Rizal Day', type: 'regular', short: 'Rizal Day' },
-      { month: 11, day: 31, name: 'Last Day of the Year', type: 'special-non-working', short: 'NYE' }
+      // Page 6: Nov & Dec (8 holidays — all fit with zero scroll)
+      { month: 10, day: 1, name: "All Saints' Day", type: 'snw', short: "All Saints'" },
+      { month: 10, day: 2, name: "All Souls' Day", type: 'snw', short: "All Souls'" },
+      { month: 10, day: 30, name: 'Bonifacio Day', type: 'reg', short: 'Bonifacio' },
+      { month: 11, day: 8, name: 'Feast of the Immaculate Conception', type: 'snw', short: 'Immac. Conc.' },
+      { month: 11, day: 24, name: 'Christmas Eve', type: 'snw', short: 'Xmas Eve' },
+      { month: 11, day: 25, name: 'Christmas Day', type: 'reg', short: 'Christmas' },
+      { month: 11, day: 30, name: 'Rizal Day', type: 'reg', short: 'Rizal Day' },
+      { month: 11, day: 31, name: 'Last Day of the Year', type: 'snw', short: 'NYE' }
     ];
 
     const TYPE_LABELS = {
-      'regular': 'Regular',
-      'special-non-working': 'Special NW',
-      'special-working': 'Special Work'
+      reg: 'Reg',
+      snw: 'SNW',
+      sw: 'SW'
     };
 
     const PAGE_NOTES = {
-      3: "Note: Eid'l Fitr & Eid'l Adha will be declared separately via official proclamations once Islamic calendar dates are confirmed."
+      3: "Note: Eid'l Fitr & Eid'l Adha to be declared via separate proclamation."
     };
 
     function getHolidaysForMonth(month) {
@@ -652,7 +673,6 @@
       const card = document.createElement('section');
       card.className = 'card';
 
-      // Month Header
       const header = document.createElement('div');
       header.className = 'month-header';
       header.innerHTML = `
@@ -661,7 +681,6 @@
       `;
       card.appendChild(header);
 
-      // Grid
       const grid = document.createElement('div');
       grid.className = 'calendar-grid';
 
@@ -676,7 +695,7 @@
       const daysInMonth = new Date(YEAR, monthIndex + 1, 0).getDate();
       const monthHolidays = getHolidaysForMonth(monthIndex);
 
-      const totalCells = 42; // 6 rows x 7 cols for consistent height
+      const totalCells = 42; // 6 rows x 7 columns
       for (let cellIdx = 0; cellIdx < totalCells; cellIdx++) {
         const cell = document.createElement('div');
         const dayNum = cellIdx - firstDayOfWeek + 1;
@@ -699,7 +718,7 @@
         if (holiday) {
           const row = document.createElement('div');
           row.className = 'holiday-dot-row';
-          row.title = `${holiday.name} (${TYPE_LABELS[holiday.type]})`;
+          row.title = `${holiday.name} [${TYPE_LABELS[holiday.type]}]`;
           row.innerHTML = `
             <span class="holiday-dot dot-${holiday.type}"></span>
             <span class="holiday-short text-${holiday.type}">${holiday.short}</span>
@@ -716,12 +735,17 @@
 
     function createHolidaysPanel(m1, m2, pageIdx) {
       const panel = document.createElement('aside');
-      panel.className = 'card';
+      panel.className = 'card holidays-card';
 
       panel.innerHTML = `
         <div class="panel-header">
           <span>Holidays</span>
           <span class="panel-sub">${MONTH_NAMES[m1].slice(0, 3)}–${MONTH_NAMES[m2].slice(0, 3)}</span>
+        </div>
+        <div class="legend-bar">
+          <span class="legend-item"><span class="holiday-dot dot-reg"></span>Reg = Regular</span>
+          <span class="legend-item"><span class="holiday-dot dot-snw"></span>SNW = Special Non-Working</span>
+          <span class="legend-item"><span class="holiday-dot dot-sw"></span>SW = Special Working</span>
         </div>
       `;
 
@@ -732,20 +756,21 @@
 
       if (combined.length === 0) {
         const empty = document.createElement('div');
-        empty.className = 'text-xs text-stone-400 italic py-3';
-        empty.style.fontSize = '7.5pt';
-        empty.textContent = 'No regular or special national holidays declared yet for September–October 2027.';
+        empty.className = 'text-stone-400 italic py-2';
+        empty.style.fontSize = '6.8pt';
+        empty.style.lineHeight = '1.35';
+        empty.textContent = 'No regular or special national holidays declared yet.';
         list.appendChild(empty);
       } else {
         combined.forEach(h => {
           const item = document.createElement('div');
           item.className = `holiday-item ${h.type}`;
           item.innerHTML = `
-            <div class="holiday-item-top">
-              <span>${formatShortDate(h.month, h.day)}</span>
+            <div class="holiday-item-row">
+              <span class="holiday-date">${formatShortDate(h.month, h.day)}</span>
               <span class="holiday-badge badge-${h.type}">${TYPE_LABELS[h.type]}</span>
             </div>
-            <div>${h.name}</div>
+            <div class="holiday-name">${h.name}</div>
           `;
           list.appendChild(item);
         });
@@ -760,16 +785,6 @@
         panel.appendChild(note);
       }
 
-      // Legend at bottom of Holidays panel
-      const legend = document.createElement('div');
-      legend.className = 'legend-bar';
-      legend.innerHTML = `
-        <span class="legend-item"><span class="holiday-dot dot-regular"></span>Regular</span>
-        <span class="legend-item"><span class="holiday-dot dot-special-non-working"></span>Special NW</span>
-        <span class="legend-item"><span class="holiday-dot dot-special-working"></span>Special Work</span>
-      `;
-      panel.appendChild(legend);
-
       return panel;
     }
 
@@ -781,7 +796,7 @@
           <span>Notes</span>
           <span class="panel-sub no-print">Editable</span>
         </div>
-        <div class="notes-area" contenteditable="true" data-placeholder="Click to type reminders or goals..."></div>
+        <div class="notes-area" contenteditable="true" data-placeholder="Click to add reminders or goals..."></div>
       `;
       return panel;
     }
@@ -789,7 +804,7 @@
     function createPhotoSection(pageNum) {
       const section = document.createElement('div');
       section.className = 'photo-frame';
-      section.title = 'Click to upload a photo (or leave empty to print pure white for gluing prints)';
+      section.title = 'Click to upload a photo (leave blank to print pure white for gluing prints)';
 
       const input = document.createElement('input');
       input.type = 'file';
@@ -803,10 +818,10 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
         </svg>
         <div class="text-xs font-medium tracking-wide uppercase">Click to add photo</div>
-        <div class="text-[11px] opacity-75 mt-0.5">Leave blank to print pure white for gluing prints • Page ${pageNum} of 6</div>
+        <div class="text-[11px] opacity-75 mt-0.5">Prints pure white when blank • Page ${pageNum} of 6</div>
       `;
 
-      // L-shaped corner alignment ticks (only visible when "Subtle corner paste guides on print" is checked)
+      // L-shaped corner alignment ticks
       const corners = ['tl', 'tr', 'bl', 'br'].map((pos) => {
         const c = document.createElement('span');
         c.className = `paste-corner ${pos}`;
@@ -859,7 +874,7 @@
 
       section.appendChild(input);
       section.appendChild(placeholder);
-      corners.forEach((c) => section.appendChild(c));
+      corners.forEach(c => section.appendChild(c));
       section.appendChild(img);
       section.appendChild(actions);
 
@@ -873,7 +888,7 @@
       if (guidesToggle) {
         guidesToggle.addEventListener('change', (e) => {
           const show = e.target.checked;
-          document.querySelectorAll('.photo-frame').forEach((frame) => {
+          document.querySelectorAll('.photo-frame').forEach(frame => {
             frame.classList.toggle('show-guides', show);
           });
         });
@@ -881,12 +896,24 @@
 
       if (clearAllBtn) {
         clearAllBtn.addEventListener('click', () => {
-          document.querySelectorAll('.photo-frame').forEach((frame) => {
+          document.querySelectorAll('.photo-frame').forEach(frame => {
             if (typeof frame.clearPhoto === 'function') {
               frame.clearPhoto();
             }
           });
         });
+      }
+    }
+
+    function triggerPrint() {
+      const fallback = document.getElementById('print-fallback');
+      try {
+        if (window.self !== window.top && fallback) {
+          fallback.classList.remove('hidden');
+        }
+        window.print();
+      } catch (err) {
+        if (fallback) fallback.classList.remove('hidden');
       }
     }
 
@@ -924,18 +951,6 @@
         page.appendChild(bottom);
 
         root.appendChild(page);
-      }
-    }
-
-    function triggerPrint() {
-      try {
-        if (window.self !== window.top) {
-          // Often blocked in sandboxed embeds; show a clear fallback message/link
-          document.getElementById('print-fallback').hidden = false;
-        }
-        window.print();
-      } catch (err) {
-        document.getElementById('print-fallback').hidden = false;
       }
     }
 
