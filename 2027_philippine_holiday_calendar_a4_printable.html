@@ -927,6 +927,18 @@
       }
     }
 
+    function triggerPrint() {
+      try {
+        if (window.self !== window.top) {
+          // Often blocked in sandboxed embeds; show a clear fallback message/link
+          document.getElementById('print-fallback').hidden = false;
+        }
+        window.print();
+      } catch (err) {
+        document.getElementById('print-fallback').hidden = false;
+      }
+    }
+
     renderCalendar();
     bindToolbarControls();
   </script>
