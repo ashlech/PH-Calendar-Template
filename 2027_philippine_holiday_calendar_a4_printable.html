@@ -85,7 +85,7 @@
     }
 
     /* SECTION 1: Top full-width photo frame */
-    .photo-section {
+    .photo-frame {
       position: relative;
       width: 100%;
       height: 100%;
@@ -100,18 +100,18 @@
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .photo-section:hover {
+    .photo-frame:hover {
       border-color: var(--sage);
       background-color: #eceae3;
     }
 
-    .photo-section.has-image {
+    .photo-frame.has-photo {
       border-style: solid;
       border-color: var(--border);
       background-color: #ffffff;
     }
 
-    .photo-section img {
+    .photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -140,9 +140,29 @@
       transition: opacity 0.18s ease;
     }
 
-    .photo-section.has-image:hover .photo-actions {
+    .photo-frame.has-photo:hover .photo-actions {
       opacity: 1;
     }
+
+    /* Ultra-faint L-shaped corner paste guides (hidden unless .show-guides is active) */
+    .paste-corner {
+      display: none;
+      position: absolute;
+      width: 8mm;
+      height: 8mm;
+      border-color: #d4d1c9;
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .photo-frame.show-guides:not(.has-photo) .paste-corner {
+      display: block;
+    }
+
+    .paste-corner.tl { top: 2mm; left: 2mm; border-width: 0.75pt 0 0 0.75pt; }
+    .paste-corner.tr { top: 2mm; right: 2mm; border-width: 0.75pt 0.75pt 0 0; }
+    .paste-corner.bl { bottom: 2mm; left: 2mm; border-width: 0 0 0.75pt 0.75pt; }
+    .paste-corner.br { bottom: 2mm; right: 2mm; border-width: 0 0.75pt 0.75pt 0; }
 
     /* SECTION 2: Middle horizontal split 2:1 */
     .middle-section {
@@ -207,7 +227,7 @@
       grid-template-rows: auto repeat(6, 1fr);
       flex: 1;
       border-top: 1px solid var(--border);
-      border-left: 1px solid var(--border);h
+      border-left: 1px solid var(--border);
     }
 
     .day-name {
@@ -467,7 +487,7 @@
       .bottom-section {
         grid-template-columns: 1fr;
       }
-      .photo-section {
+      .photo-frame {
         min-height: 180px;
       }
     }
@@ -486,7 +506,7 @@
       .toolbar,
       .no-print,
       .photo-actions,
-      .photo-section:not(.has-image) .photo-placeholder-hint {
+      .photo-placeholder {
         display: none !important;
       }
 
@@ -511,9 +531,15 @@
         break-after: auto;
       }
 
-      .photo-section:not(.has-image) {
-        border-color: #d6d3cb;
-        background: #faf9f6;
+      /* Pure white Section 1 when no photo is uploaded */
+      .photo-frame {
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      .photo-frame:not(.has-photo) img {
+        display: none !important;
       }
 
       .notes-area:empty::before {
@@ -525,16 +551,28 @@
 <body>
   <!-- Floating Toolbar (hidden when printing) -->
   <header class="toolbar">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div>
         <h1 class="text-base font-bold text-stone-800 tracking-tight">
-          2027 Philippine Holiday Calendar <span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full ml-1">A4 Portrait • 6 Pages</span>
+          2027 Philippine Holiday Calendar
+          <span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full ml-1">A4 Portrait • 6 Pages</span>
         </h1>
         <p class="text-xs text-stone-500 mt-0.5">
-          Click any top photo area to upload your own image. Type directly in any Notes box. Print with <strong>Margins: None</strong>, <strong>Paper: A4</strong>, <strong>Background graphics: On</strong>.
+          Empty photo boxes print as <strong>pure white</strong> (ready for gluing prints). Print with <strong>Margins: None</strong>, <strong>Paper: A4</strong>, <strong>Background graphics: On</strong>.
         </p>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-stone-100 hover:bg-stone-200/80 text-stone-700 text-xs font-medium border border-stone-200 cursor-pointer select-none transition">
+          <input id="toggle-guides" type="checkbox" class="rounded border-stone-300 text-stone-800 focus:ring-stone-500 cursor-pointer" />
+          Subtle corner paste guides on print
+        </label>
+        <button
+          id="clear-all-photos"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-stone-50 text-stone-700 text-xs font-medium border border-stone-300 shadow-sm transition cursor-pointer"
+        >
+          Clear All Photos
+        </button>
         <button
           type="button"
           onclick="window.print()"
@@ -750,8 +788,8 @@
 
     function createPhotoSection(pageNum) {
       const section = document.createElement('div');
-      section.className = 'photo-section';
-      section.title = 'Click to upload a photo for this page';
+      section.className = 'photo-frame';
+      section.title = 'Click to upload a photo (or leave empty to print pure white for gluing prints)';
 
       const input = document.createElement('input');
       input.type = 'file';
@@ -765,8 +803,15 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
         </svg>
         <div class="text-xs font-medium tracking-wide uppercase">Click to add photo</div>
-        <div class="photo-placeholder-hint text-[11px] opacity-75 mt-0.5">Recommended landscape photo • Page ${pageNum} of 6</div>
+        <div class="text-[11px] opacity-75 mt-0.5">Leave blank to print pure white for gluing prints • Page ${pageNum} of 6</div>
       `;
+
+      // L-shaped corner alignment ticks (only visible when "Subtle corner paste guides on print" is checked)
+      const corners = ['tl', 'tr', 'bl', 'br'].map((pos) => {
+        const c = document.createElement('span');
+        c.className = `paste-corner ${pos}`;
+        return c;
+      });
 
       const img = document.createElement('img');
       img.alt = `Calendar Page ${pageNum} Photo`;
@@ -779,13 +824,20 @@
       removeBtn.type = 'button';
       removeBtn.className = 'px-2.5 py-1 rounded-md bg-white/90 hover:bg-white text-stone-700 text-xs font-medium shadow border border-stone-200 cursor-pointer';
       removeBtn.textContent = 'Remove photo';
-      removeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
+
+      const clearPhoto = () => {
         img.src = '';
         img.style.display = 'none';
         placeholder.style.display = 'block';
-        section.classList.remove('has-image');
+        section.classList.remove('has-photo');
         input.value = '';
+      };
+
+      section.clearPhoto = clearPhoto;
+
+      removeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        clearPhoto();
       });
 
       actions.appendChild(removeBtn);
@@ -800,17 +852,42 @@
           img.src = ev.target.result;
           img.style.display = 'block';
           placeholder.style.display = 'none';
-          section.classList.add('has-image');
+          section.classList.add('has-photo');
         };
         reader.readAsDataURL(file);
       });
 
       section.appendChild(input);
       section.appendChild(placeholder);
+      corners.forEach((c) => section.appendChild(c));
       section.appendChild(img);
       section.appendChild(actions);
 
       return section;
+    }
+
+    function bindToolbarControls() {
+      const guidesToggle = document.getElementById('toggle-guides');
+      const clearAllBtn = document.getElementById('clear-all-photos');
+
+      if (guidesToggle) {
+        guidesToggle.addEventListener('change', (e) => {
+          const show = e.target.checked;
+          document.querySelectorAll('.photo-frame').forEach((frame) => {
+            frame.classList.toggle('show-guides', show);
+          });
+        });
+      }
+
+      if (clearAllBtn) {
+        clearAllBtn.addEventListener('click', () => {
+          document.querySelectorAll('.photo-frame').forEach((frame) => {
+            if (typeof frame.clearPhoto === 'function') {
+              frame.clearPhoto();
+            }
+          });
+        });
+      }
     }
 
     function renderCalendar() {
@@ -851,6 +928,7 @@
     }
 
     renderCalendar();
+    bindToolbarControls();
   </script>
 </body>
 </html>
